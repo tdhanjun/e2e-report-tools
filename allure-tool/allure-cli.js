@@ -276,7 +276,7 @@ async function openTrace(tracePath, browser = 'chromium') {
   // Use spawn to open trace viewer
   const proc = spawn('npx', ['playwright', 'show-trace', tracePath], {
     stdio: 'inherit',
-    env: { PATH: process.env.PATH }
+    env: { ...process.env, HOME: process.env.HOME || require('os').homedir() }
   });
 
   proc.on('error', (err) => {

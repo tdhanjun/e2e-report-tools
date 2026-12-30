@@ -80,7 +80,7 @@ For each shortcut, follow these steps:
 2. Click **"+"** to create a new shortcut
 3. Name it: `Generate Allure Report`
 4. Add action: Search for **"Receive input from"** → Select **"Shortcuts"**
-   - Change input type to: **Files**
+   - Change input type to: **Files** ONLY (untick Folders and the rest)
 5. Add action: Search for **"Run Shell Script"**
    - Configure as follows:
 
@@ -119,7 +119,7 @@ chmod +x "/path/to/e2e-report-tools/allure-tool/allure-cli.js"
 
 Follow the same steps as above, but:
 - Name it: `Open Allure Report`
-- Input type: **Folders** (not Files)
+- Input type: **Folders** ONLY (not Files): in the top "Receive ... input from Quick Actions" action, untick everything except Folders, otherwise the action also shows up on `.zip` files
 - Shell script:
 
 ```bash

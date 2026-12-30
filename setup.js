@@ -89,6 +89,12 @@ function detectJava() {
     }
   }
   
+  // /usr is the macOS java stub, not a real JDK: it hangs/fails outside the terminal (e.g. Finder shortcuts)
+  if (javaHome === '/usr') {
+    const brewJdk = '/opt/homebrew/opt/openjdk';
+    javaHome = fs.existsSync(path.join(brewJdk, 'bin', 'java')) ? brewJdk : null;
+  }
+
   if (javaHome && fs.existsSync(javaHome)) {
     const javaVersion = execCommand('java -version 2>&1 | head -n 1');
     return { home: javaHome, version: javaVersion || 'Unknown' };
